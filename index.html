@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puchhu's Safe Space</title>
+  <meta name="description" content="A comforting, private sanctuary created for Ritu (Puchhu) to vent, find comfort, and celebrate her special day.">
+  
+  <!-- Fonts: Playfair Display (Elegant Serif), Outfit (Modern Sans), Caveat (Personal Handwriting) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for symbols -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Canvas for Stars, Fades, and Text Dissolve Particles -->
+  <canvas id="cosmicCanvas"></canvas>
+
+  <!-- Floating Audio Player -->
+  <div class="music-controller" id="musicController" title="Play relaxing music">
+    <div class="music-disc" id="musicDisc">
+      <i class="fa-solid fa-compact-disc"></i>
+    </div>
+    <div class="music-waves" id="musicWaves">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <audio id="bgMusic" loop preload="auto"></audio>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="hero">
+    <div class="hero-content glass-card">
+      <div class="stars-icon">
+        <i class="fa-solid fa-wand-magic-sparkles magic-icon"></i>
+      </div>
+      <h1 class="hero-title">Puchhu's Safe Space</h1>
+      <p class="hero-subtitle" id="welcomeSubtitle">A cozy sanctuary made with love for Ritu</p>
+    </div>
+    
+    <!-- Floating scroll indicator -->
+    <a href="#vent-section" class="scroll-down-arrow" aria-label="Scroll down">
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </header>
+
+  <!-- Main Website Container -->
+  <main class="content-container">
+
+    <!-- Section 1: The Worry Jar (Stress Release) -->
+    <section class="section-container" id="vent-section">
+      <h2 class="section-title"><i class="fa-solid fa-mortar-pestle"></i> The Cosmic Worry Jar</h2>
+      <p class="section-desc">Write down anything that is stressing you out, making you anxious, or bothering your mind. Click the button, and watch your worries dissolve into stars in the universe.</p>
+      
+      <div class="worry-jar-container glass-card">
+        <div class="worry-input-wrapper">
+          <textarea id="worryTextarea" placeholder="Write whatever is on your mind, Puchhu... I am listening." maxlength="400"></textarea>
+          <div class="char-counter"><span id="charCount">0</span>/400</div>
+        </div>
+        
+        <!-- Text Dissolve Target overlay container -->
+        <div id="dissolveTextOverlay"></div>
+
+        <button class="release-btn" id="releaseWorryBtn">
+          <i class="fa-solid fa-feather-pointed animate-float"></i> Release to the Universe
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: Comfort Box (Boyfriend Letters) -->
+    <section class="section-container" id="comfort-section">
+      <h2 class="section-title"><i class="fa-solid fa-envelope-open-text"></i> Comfort Box</h2>
+      <p class="section-desc">Open an envelope whenever you need comfort, reassurance, or a reminder of how much you are loved.</p>
+      
+      <div class="envelopes-grid" id="envelopesGrid">
+        <!-- Dynamic comforting notes envelopes loaded here by JS -->
+      </div>
+    </section>
+
+    <!-- Section 3: Birthday Surprise (July 11th) -->
+    <section class="section-container" id="birthday-section">
+      <h2 class="section-title"><i class="fa-solid fa-cake-candles"></i> Birthday Surprise</h2>
+      <p class="section-desc" id="birthdayDesc">Something special is waiting for you on your birthday, July 11th.</p>
+      
+      <!-- Countdown Panel (shown before July 11th) -->
+      <div class="countdown-panel glass-card" id="birthdayCountdownBox">
+        <div class="timer-title">Countdown to Puchhu's Birthday! 🎈</div>
+        <div class="timer-grid">
+          <div class="timer-item">
+            <span class="timer-val" id="daysVal">00</span>
+            <span class="timer-label">Days</span>
+          </div>
+          <div class="timer-item">
+            <span class="timer-val" id="hoursVal">00</span>
+            <span class="timer-label">Hours</span>
+          </div>
+          <div class="timer-item">
+            <span class="timer-val" id="minsVal">00</span>
+            <span class="timer-label">Mins</span>
+          </div>
+          <div class="timer-item">
+            <span class="timer-val" id="secsVal">00</span>
+            <span class="timer-label">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Birthday Unlocked Present (shown on/after July 11th) -->
+      <div class="birthday-present-container" id="birthdayUnlockedBox" style="display: none;">
+        <div class="gift-box-wrapper" id="giftBoxBtn">
+          <div class="gift-box">
+            <div class="gift-lid"></div>
+            <div class="gift-ribbon"></div>
+          </div>
+          <p class="gift-instruction">Tap the present to open your birthday surprise, Puchhu! 🎁</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Comfort Message Detail Modal -->
+  <div class="modal-overlay" id="comfortLetterModal">
+    <div class="letter-modal-content glass-card">
+      <button class="letter-close-btn" id="closeLetterModal" title="Close letter">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="letter-body">
+        <i class="fa-solid fa-heart letter-watermark"></i>
+        <h4 id="letterTitle">Comfort Note</h4>
+        <div class="letter-handwritten-text" id="letterText">
+          Loading comfort note...
+        </div>
+        <div class="letter-signature">Love from <span id="signatureName">Anik</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Birthday Surprise Letter Modal -->
+  <div class="modal-overlay" id="birthdayModal">
+    <div class="birthday-card-content glass-card">
+      <!-- Floating confetti canvas -->
+      <canvas id="confettiCanvas"></canvas>
+      
+      <button class="birthday-close-btn" id="closeBirthdayModal" title="Close envelope">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="birthday-card-inner">
+        <div class="birthday-header">
+          <h3>Happy Birthday, Ritu! 🎂❤️</h3>
+          <div class="birthday-deco-line"></div>
+        </div>
+        
+        <div class="birthday-letter-text" id="birthdayLetterContent">
+          Loading letter...
+        </div>
+        
+        <div class="birthday-footer-deco">
+          <i class="fa-solid fa-heart pulse-heart"></i>
+          <i class="fa-solid fa-heart pulse-heart delay-1"></i>
+          <i class="fa-solid fa-heart pulse-heart delay-2"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Settings Gear Button -->
+  <button class="settings-toggle-btn" id="settingsToggleBtn" title="Open Customization Settings">
+    <i class="fa-solid fa-gear"></i>
+    <span class="btn-tooltip">Configure Custom Page</span>
+  </button>
+
+  <!-- Settings Customization Panel Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-sliders"></i> Customize Her Safe Space</h3>
+        <button class="modal-close-btn" id="closeSettingsModal" title="Close Panel">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <!-- Modal Tabs -->
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="general-tab">General</button>
+        <button class="tab-btn" data-tab="letters-tab">Comfort Notes</button>
+        <button class="tab-btn" data-tab="birthday-tab">Birthday Surprise</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="modal-tab-viewport">
+        
+        <!-- Tab 1: General Settings -->
+        <div class="tab-panel active" id="general-tab">
+          <div class="form-group">
+            <label for="inputPartnerName">Her Real Name</label>
+            <input type="text" id="inputPartnerName" placeholder="Ritu">
+          </div>
+          <div class="form-group">
+            <label for="inputNickname">Her Nickname</label>
+            <input type="text" id="inputNickname" placeholder="Puchhu">
+          </div>
+          <div class="form-group">
+            <label for="inputBirthdayDate">Her Birthday Date & Time</label>
+            <input type="datetime-local" id="inputBirthdayDate">
+            <small class="form-help">Sets the precise moment when the birthday surprise locks/unlocks (defaults to July 11th).</small>
+          </div>
+          <div class="form-group">
+            <label for="inputMusicUrl">Relaxing Ambient Audio URL or Local Path</label>
+            <input type="text" id="inputMusicUrl" placeholder="assets/phir_bhi_tumko_chahunga.webm">
+            <small class="form-help">Enter an audio file URL or local file path to play background music. (Currently playing the downloaded song: <code>assets/phir_bhi_tumko_chahunga.webm</code>).</small>
+          </div>
+        </div>
+
+        <!-- Tab 2: Comfort Letters Manager -->
+        <div class="tab-panel" id="letters-tab">
+          <div class="panel-section-header">
+            <h4>Manage Comfort Notes (6 Cards)</h4>
+          </div>
+          
+          <div class="list-editor-container" id="lettersEditorList">
+            <!-- Dynamic Comfort Note Editors Rendered Here -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Birthday Surprise Editor -->
+        <div class="tab-panel" id="birthday-tab">
+          <div class="panel-section-header">
+            <h4>Birthday Letter Content</h4>
+          </div>
+          
+          <div class="form-group">
+            <label for="inputBirthdayLetter">Letter Text</label>
+            <textarea id="inputBirthdayLetter" rows="12" placeholder="Write a beautiful birthday letter for her here..."></textarea>
+            <small class="form-help">This letter unlocks on July 11th and will be displayed in an elegant scrollcard.</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <div class="footer-actions-left">
+          <button class="footer-btn secondary-btn" id="resetDefaultsBtn" title="Reset config back to standard">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+          <button class="footer-btn secondary-btn" id="exportConfigBtn" title="Download config as JSON">
+            <i class="fa-solid fa-download"></i> Export Data
+          </button>
+          <button class="footer-btn secondary-btn" id="importConfigTriggerBtn" title="Upload config JSON">
+            <i class="fa-solid fa-upload"></i> Import Data
+          </button>
+          <input type="file" id="importConfigFile" accept=".json" style="display: none;">
+        </div>
+        <div class="footer-actions-right">
+          <button class="footer-btn primary-btn" id="saveSettingsBtn">
+            <i class="fa-solid fa-heart"></i> Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toastNotification">
+    <i class="fa-solid fa-check-circle toast-icon"></i>
+    <span class="toast-message" id="toastMessage">Updates saved successfully! ❤️</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <p>Made with absolute love for Puchhu. Forever yours.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
